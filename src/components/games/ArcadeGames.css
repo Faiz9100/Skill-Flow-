@@ -1,0 +1,270 @@
+/* ArcadeGames.css */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;500;700;900&display=swap');
+
+/* --- THEME VARIABLES --- */
+:root {
+    --arcade-bg: #0f172a;
+    --arcade-panel: #1e293b;
+    --arcade-border: #334155;
+    --neon-blue: #3b82f6;
+    --neon-purple: #8b5cf6;
+    --neon-pink: #ec4899;
+    --neon-green: #10b981;
+    --neon-yellow: #f59e0b;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+}
+
+.arcade-game-container {
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    color: #f8fafc;
+}
+
+/* --- HEADER --- */
+.arcade-header {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    /* Reduced padding */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.arcade-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.level-badge {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+/* --- LAYOUT --- */
+.arcade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    overflow: hidden;
+}
+
+.arcade-panel {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.arcade-panel-left {
+    background: rgba(15, 23, 42, 0.5);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arcade-panel-right {
+    background: #0b1120;
+    /* Darker for editor area */
+}
+
+/* --- COMPONENTS --- */
+.arcade-preview-box {
+    background: #f1f5f9;
+    border-radius: 16px;
+    padding: 20px;
+    flex: 1;
+    min-height: 300px;
+    position: relative;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    overflow: hidden;
+}
+
+.instruction-box {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.arcade-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.arcade-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.arcade-btn-primary {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    border: none;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.arcade-btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.monaco-editor-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    flex: 1;
+    min-height: 300px;
+}
+
+/* --- CONSOLE --- */
+.arcade-console {
+    background: #000000;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: #4ade80;
+    /* Matrix green */
+    min-height: 100px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.console-error {
+    color: #f87171;
+}
+
+.console-success {
+    color: #4ade80;
+}
+
+/* --- GAME SPECIFIC: LOGIC PATH --- */
+.logic-grid-container {
+    display: grid;
+    gap: 4px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.logic-cell {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logic-wall {
+    background: #334155;
+    border-color: #475569;
+}
+
+.logic-goal {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+}
+
+.logic-player {
+    position: relative;
+    z-index: 10;
+}
+
+/* --- GAME SPECIFIC: FLEXBOX --- */
+.flex-game-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: white;
+    /* Important for contrast */
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.flex-item-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, #f43f5e, #fb7185);
+    box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
+}
+
+.ghost-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-weight: bold;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* --- GAME SPECIFIC: COMPONENT FACTORY --- */
+.spec-list {
+    list-style: none;
+    padding: 0;
+}
+
+.spec-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.spec-item:last-child {
+    border-bottom: none;
+}

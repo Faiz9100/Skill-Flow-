@@ -1,0 +1,367 @@
+/* Games.css - Funky Arcade Theme */
+
+:root {
+    --game-bg: #0f172a;
+    /* slate-900 */
+    --game-surface: rgba(30, 41, 59, 0.5);
+    /* slate-800/50 */
+    --game-border: rgba(51, 65, 85, 0.5);
+    /* slate-700/50 */
+
+    /* Neon Colors */
+    --neon-pink: #ec4899;
+    --neon-purple: #a855f7;
+    --neon-cyan: #06b6d4;
+    --neon-green: #22c55e;
+    --neon-yellow: #eab308;
+    --neon-red: #ef4444;
+    --neon-blue: #3b82f6;
+
+    /* Gradients */
+    --grad-pink-purple: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    --grad-cyan-blue: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+}
+
+.game-wrapper {
+    color: white;
+    min-height: 600px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .game-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.game-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .game-grid-3 {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* Cards & Panels */
+.game-card {
+    background: var(--game-surface);
+    border: 1px solid var(--game-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.game-card.pink-glow {
+    border-color: rgba(236, 72, 153, 0.3);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.1);
+}
+
+.game-card.purple-glow {
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+}
+
+.game-card.cyan-glow {
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+.game-card.green-glow {
+    border-color: rgba(34, 197, 94, 0.3);
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.1);
+}
+
+.game-card.yellow-glow {
+    border-color: rgba(234, 179, 8, 0.3);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.1);
+}
+
+/* Typography */
+.game-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.text-neon-pink {
+    color: var(--neon-pink);
+}
+
+.text-neon-purple {
+    color: var(--neon-purple);
+}
+
+.text-neon-cyan {
+    color: var(--neon-cyan);
+}
+
+.text-neon-green {
+    color: var(--neon-green);
+}
+
+.text-neon-yellow {
+    color: var(--neon-yellow);
+}
+
+.text-neon-red {
+    color: var(--neon-red);
+}
+
+.label-text {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #94a3b8;
+    /* slate-400 */
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+/* Form Elements */
+.game-input {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--game-border);
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: #e2e8f0;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.game-input:focus {
+    border-color: var(--neon-pink);
+}
+
+.game-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.1s;
+}
+
+.game-btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--grad-pink-purple);
+    color: white;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-cyan {
+    background: #0891b2;
+    color: white;
+}
+
+.btn-cyan:hover {
+    background: #06b6d4;
+}
+
+.btn-outline-cyan {
+    background: transparent;
+    border: 1px solid rgba(6, 182, 212, 0.5);
+    color: var(--neon-cyan);
+}
+
+.btn-outline-cyan:hover {
+    background: rgba(6, 182, 212, 0.1);
+}
+
+
+/* Lists & Items */
+.list-item {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--game-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.list-item:hover {
+    border-color: rgba(236, 72, 153, 0.5);
+}
+
+/* Badges */
+.game-badge {
+    padding: 0.1rem 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-blue {
+    color: #60a5fa;
+    border-color: rgba(96, 165, 250, 0.3);
+}
+
+.badge-green {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+.badge-orange {
+    color: #fb923c;
+    border-color: rgba(251, 146, 60, 0.3);
+}
+
+.badge-red {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(30, 41, 59, 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--game-border);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-pink);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Specific Game Overrides */
+.method-btn {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    background: #1e293b;
+    color: #94a3b8;
+    transition: all 0.2s;
+}
+
+.method-btn.active {
+    background: var(--neon-pink);
+    color: white;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+.stat-box {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    border: 1px solid var(--game-border);
+}
+
+.stat-number {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 900;
+}
+
+/* Castle Wars */
+.castle-container {
+    background: #0f172a;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.tower-base {
+    width: 3rem;
+    height: 6rem;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tower-bg-blue {
+    background: #3b82f6;
+}
+
+.tower-bg-green {
+    background: #22c55e;
+}
+
+.tower-bg-red {
+    background: #ef4444;
+}
+
+.tower-bg-yellow {
+    background: #eab308;
+}
+
+.tower-top {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0.25rem;
+    margin-top: -0.5rem;
+}
+
+.crenel {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: #0f172a;
+}
